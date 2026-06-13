@@ -1,0 +1,230 @@
+:root {
+  /* Background colors */
+  /* --bg-primary: #f8fafc;
+  --bg-secondary: #f5f5dc;
+  --bg-loader: #f1f5f9; */
+
+  --bg-primary: #faf9f6;
+  /* Off-white background */
+  --bg-secondary: #e4e4e4;
+  /* Light gray header */
+  --card-bg: #ffffff;
+  /* Pure white cards */
+  --text-primary: #2d2d2d;
+  /* Soft black text */
+  --accent-neutral: #666666;
+  /* Neutral gray accent */
+
+
+  /* Text colors */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-light: #64748b;
+
+  /* Accent colors */
+  --accent-correct: #10b981;
+  --accent-wrong: #ef4444;
+  --accent-neutral: #3b82f6;
+
+  /* Loader specific */
+  --loader-track: #e2e8f0;
+  --loader-spinner: #3b82f6;
+  --loader-highlight: #94a3b8;
+
+  /* Card and shadows */
+  --card-border: #e2e8f0;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+
+  /* Button colors */
+  --btn-primary: #3b82f6;
+  --btn-hover: #2563eb;
+  --btn-text: #ffffff;
+
+  /* Things to edit in card */
+  --btn-font-size: 20px;
+  --general-gap: 15px;
+  --qs-font-size: 20px;
+}
+
+* {
+  font-family: Monospace, Arial, Comic Sans MS;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-primary);
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+}
+/* Header */
+header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  background-color: var(--bg-secondary);
+  z-index: 10;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+header > * {
+  color: var(--text-primary);
+}
+/* Loader */
+.loader {
+  width: 100vw;
+  height: 100vh;
+  background: var(--loader-track);
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+}
+
+
+.loader::after {
+  content: "";
+  width: 100px;
+  height: 100px;
+  background: transparent;
+  border: 20px solid var(--loader-highlight);
+  border-top: 20px solid var(--loader-spinner) !important;
+  border-radius: 100px;
+  animation: loading 0.7s infinite ease;
+}
+
+@keyframes loading {
+  from {
+    transform: rotate(0turn);
+  }
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* Card Designing  */
+.card {
+  border: 2px solid var(--card-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--general-gap);
+  margin: 15px;
+  width: minmax(300px,80vw);
+  padding: 15px;
+  font-size: var(--qs-font-size);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2 ease;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  background-color: var(--card-bg);
+}
+/* The Ans button container */
+.ansContainer {
+  display: flex;
+  width: 80%;
+  flex-direction: column;
+  gap: var(--general-gap);
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+.ansContainer > button {
+  color: var(--btn-text);
+  background-color: var(--btn-primary);
+  font-size: var(--btn-font-size);
+  width: 95%;
+  border-radius: 7px;
+  padding: 10px;
+}
+.ansContainer > button:hover {
+  background-color: var(--btn-hover);
+}
+/* This is the hider, still inside ansContainer  */
+.hider {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  background: transparent;
+}
+
+/* Changes the colors when needed  */
+
+.correctAnswer {
+  background-color: var(--accent-correct) !important;
+}
+.incorrectAnswers {
+  background-color: var(--accent-wrong) !important;
+}
+
+/* Make it mobile-friendly */
+@media (max-width: 768px) {
+  .card {
+    margin: 10px;
+    width: auto;
+  }
+
+  .ansContainer {
+    width: 95%;
+  }
+
+  .ansContainer > button {
+    font-size: 16px;
+    padding: 8px;
+  }
+
+:root {
+    --btn-font-size: 16px;
+    --qs-font-size: 16px;
+    --general-gap: 10px;
+  }
+}
+
+/* Finish Quiz button */
+footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#finish-quiz {
+  width: 80vw;
+  margin: 20px;
+  border-radius: 10px;
+  padding: 20px;
+  background-color: var(--btn-primary);
+  font-size: var(--btn-font-size);
+  color: var(--btn-text);
+}
+
+/* Finish quiz aftermath */
+#finish-quiz-container {
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--bg-secondary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  gap: 15px;
+}
+
+body:has(#finish-quiz-container) {
+  overflow: hidden;
+}
+
+#finish-quiz-point-container,.finish-user-points,.finish-total-points{
+  font-size: 20px;
+}
